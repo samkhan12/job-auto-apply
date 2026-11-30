@@ -1,0 +1,13 @@
+<h1>QA Lead</h1><div class="co">Example Co</div><div id="desc">Lead a QA team. Selenium.</div>
+<button id="apply" onclick="document.getElementById('dlg').hidden=false">Easy Apply</button>
+<div role="dialog" id="dlg" hidden>
+  <div id="s1">
+    <label for="exp">Total years of experience</label><input id="exp" required>
+    <label for="loc">Willing to relocate?</label>
+    <select id="loc" required><option>Select an option</option><option>Yes</option><option>No</option></select>
+    <fieldset><legend>Do you know Selenium?</legend>
+      <label><input type="radio" name="sel" required>Yes</label><label><input type="radio" name="sel">No</label></fieldset>
+    <button onclick="document.getElementById('s1').remove(); document.getElementById('s2').hidden=false">Next</button>
+  </div>
+  <div id="s2" hidden><button onclick="document.getElementById('s2').textContent='Application submitted'">Submit application</button></div>
+</div>

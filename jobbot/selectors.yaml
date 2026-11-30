@@ -1,0 +1,35 @@
+# Job sites change their HTML often. When something stops working, fix it here.
+# Selectors use Playwright syntax; commas mean "any of these".
+naukri:
+  login_url: https://www.naukri.com/nlogin/login
+  job_links: "a.title"
+  title: "h1"
+  company: "[class*='jd-header-comp-name'] a"
+  description: "[class*='JDC__dang-inner-html'], section[class*='job-desc']"
+  apply: "button#apply-button"
+  success: "text=/successfully applied/i"
+  questionnaire: "[class*='chatbot_Drawer'], [class*='chatbot_DrawerContentWrapper']"
+
+linkedin:
+  login_url: https://www.linkedin.com/login
+  job_links: "a.job-card-container__link, a[href*='/jobs/view/']"
+  title: "h1"
+  company: ".job-details-jobs-unified-top-card__company-name"
+  description: "#job-details, .jobs-description__content"
+  apply: "button.jobs-apply-button:has-text('Easy Apply'), [aria-label*='Easy Apply']"
+  form: "div[role='dialog']"
+  next: "button:has-text('Next'), button:has-text('Review'), button:has-text('Continue')"
+  submit: "button:has-text('Submit application')"
+  success: "text=/application (was )?sent|application submitted/i"
+
+indeed:
+  login_url: https://secure.indeed.com/auth
+  job_links: "h2.jobTitle a, a.jcs-JobTitle"
+  title: "h1"
+  company: "[data-testid='inlineHeader-companyName']"
+  description: "#jobDescriptionText"
+  apply: "#indeedApplyButton, button:has-text('Apply now')"
+  form: "main"
+  next: "button:has-text('Continue'), button:has-text('Review your application')"
+  submit: "button:has-text('Submit your application'), button:has-text('Submit application')"
+  success: "text=/application has been submitted|application submitted/i"

@@ -1,0 +1,48 @@
+# Copy to config.yaml and edit. config.yaml is git-ignored.
+ollama:
+  url: http://localhost:11434
+  model: llama3.2          # or qwen2.5:7b for better judgement (needs more RAM)
+
+mode: review               # dry_run = only score | review = ask before applying | auto = apply without asking
+min_score: 70              # 0-100; lower-scoring jobs are skipped
+resume_path: resume.pdf
+
+search:
+  keywords: ["QA Lead", "Test Lead", "QA Manager"]
+  locations: ["Noida"]
+  max_jobs_per_search: 15
+  exclude_title_words: ["intern", "fresher", "trainee"]
+  exclude_companies: []    # add your current employer here
+
+limits:                    # maximum applications per site per day
+  linkedin: 10
+  naukri: 20
+  indeed: 10
+
+sites: [naukri, indeed, linkedin]
+indeed_domain: in.indeed.com
+
+profile:
+  summary: |
+    Write 5-10 lines about your experience, skills, tools and domains.
+    The AI uses this to score jobs.
+
+# Screening questions are answered ONLY from this list.
+# "match" = words that appear in the question. Blank answers are ignored.
+answers:
+  - match: ["total", "experience"]
+    answer: ""
+  - match: ["selenium"]
+    answer: ""
+  - match: ["notice period"]
+    answer: ""
+  - match: ["current ctc"]
+    answer: ""
+  - match: ["expected ctc"]
+    answer: ""
+  - match: ["current location"]
+    answer: ""
+  - match: ["relocate"]
+    answer: ""
+  - match: ["phone"]
+    answer: ""
